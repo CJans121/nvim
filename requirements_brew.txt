@@ -1,0 +1,8 @@
+ripgrep
+node
+clang-format
+llvm
+libxml2
+black
+flake8
+tree-sitter-cli
