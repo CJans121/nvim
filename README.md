@@ -5,10 +5,22 @@
 git clone git@github.com:CJans121/nvim.git ~/.config/nvim 
 ```
 3. Install the plugin dependencies:
-```bash
-curl -fsSL https://deb.nodesource.com/setup_22.x | sudo -E bash - && xargs -a ~/.config/nvim/requirements_apt.txt sudo apt install -y
-```
-<small>Note: nodejs >= 22.x is needed for the Github Copilot plugin hence, adding the nodesource repo here</small>
+   *Ubuntu/Debian*
+   ```bash
+   curl -fsSL https://deb.nodesource.com/setup_lts.x | sudo -E bash - && \
+   xargs -a ~/.config/nvim/requirements_apt.txt sudo apt install -y && \
+   xargs -a ~/.config/nvim/requirements_npm.txt sudo npm install -g
+   ```
+   This adds the NodeSource repo so apt installs the latest Node.js LTS (the GitHub Copilot plugin needs 22 or newer, and Ubuntu's default is too old), then installs the apt and npm requirements.
+
+   *macOS* (requires [Homebrew](https://brew.sh))
+   ```bash
+   brew install $(cat ~/.config/nvim/requirements_brew.txt)
+   ```
+   If macOS blocks a parser with a message like "markdown.so Not Opened", remove the quarantine flag from your Neovim install (adjust the path if Neovim lives elsewhere):
+   ```bash
+   sudo xattr -r -d com.apple.quarantine /opt/nvim
+   ```
 
 4. Open neovim.
 ```bash
@@ -21,6 +33,7 @@ Some plugins utilize patched fonts (i.e. fonts that have been modified (or "patc
 ```bash
 ~/.config/nvim/patched_font_installer.sh
 ```
+Then select the installed font (e.g. `JetBrainsMono Nerd Font`) in your terminal's font settings menu.
 
 # ROS2 C++ Notes
 When building your ROS 2 workspace, include the CMake flag `-DCMAKE_EXPORT_COMPILE_COMMANDS=ON` so that a `compile_commands.json` file is generated:
@@ -49,6 +62,8 @@ The above instructions already handle the installation of all plugin dependencie
 
 ## Other Dependencies
 - `xclip` – Command-line tool to access and manage the system clipboard. Enables copy-paste from nvim to system clipboard with mouse selection.
+- `tree-sitter-cli` – Builds the syntax parsers used by nvim-treesitter. Installed via npm on Ubuntu (the apt version is too old) and via Homebrew on macOS.
+- `build-essential` – C compiler toolchain needed to compile tree-sitter parsers on Ubuntu.
 
 ## Linters and Formatters
 The `none-ls` plugin enables the the above and following linters and formatters as specified in `lua/plugins/none_ls.lua`. The following are not readily installable with `sudo apt`. Thus, **install them with Mason**, the Language Server Protocol manager, by opening nvim and typing `:Mason`. Then, navigate to the corresponding linters and formatters and install by pressing `i`.
