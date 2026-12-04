@@ -1,8 +1,10 @@
 ripgrep
 nodejs
+npm
 clang-format
 clang
 libxml2-utils
 black
 flake8
 xclip
+build-essential
